@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Глэмпинг под звёздами</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', sans-serif;
+      color: #333;
+      background-color: #faf7f2;
+      overflow-x: hidden;
+    }
+    header {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: #fff;
+    }
+    header video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+    header p {
+      font-size: 1.3em;
+      margin: 15px 0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .btn {
+      background: #d4a373;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #b97b4f;
+    }
+    section {
+      padding: 80px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2em;
+      color: #2e2c2c;
+    }
+    .features, .programs, .rooms, .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+    .features div, .program, .review {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .rooms {
+      text-align: left;
+    }
+    .room {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .room img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .room h3 {
+      margin: 15px;
+    }
+    .room p {
+      margin: 0 15px 20px;
+    }
+    .review {
+      font-style: italic;
+    }
+    .review strong {
+      display: block;
+      margin-top: 15px;
+      font-style: normal;
+    }
+    #map iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    form input, form button {
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    form button {
+      background: #d4a373;
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    form button:hover {
+      background: #b97b4f;
+    }
+    footer {
+      background: #2e2c2c;
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    /* --- Параллакс-блоки --- */
+    .parallax {
+      position: relative;
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 150px 20px;
+    }
+    .parallax h2 {
+      color: #fff;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+    }
+    /* --- Анимации --- */
+    .animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+    .animate.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-night-campfire-3454/1080p.mp4" type="video/mp4">
+    </video>
+    <h1 class="animate">Глэмпинг под звёздами</h1>
+    <p class="animate">Уютные шатры, костры и сервис уровня отеля</p>
+    <a href="#booking" class="btn animate">Забронировать</a>
+  </header>
+
+  <section>
+    <h2 class="animate">Почему именно мы?</h2>
+    <div class="features">
+      <div class="animate">
+        <h3>🌿 Природа</h3>
+        <p>Живописные виды и свежий воздух прямо у вашего шатра</p>
+      </div>
+      <div class="animate">
+        <h3>🔥 Уют</h3>
+        <p>Мягкие кровати, отопление и кондиционер внутри шатров</p>
+      </div>
+      <div class="animate">
+        <h3>🍷 Атмосфера</h3>
+        <p>Костры, закаты и ресторан под открытым небом</p>
+      </div>
+      <div class="animate">
+        <h3>📶 Комфорт</h3>
+        <p>Wi-Fi, удобства в каждом номере и заботливый персонал</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="parallax">
+    <h2 class="animate">Засыпайте под звёздным небом</h2>
+  </div>
+
+  <section>
+    <h2 class="animate">Наши шатры</h2>
+    <div class="rooms">
+      <div class="room animate">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=900&q=80" alt="">
+        <h3>Standard Glamp</h3>
+        <p>Идеально для пары. Комфорт и тишина природы.</p>
+      </div>
+      <div class="room animate">
+        <img src="https://images.unsplash.com/photo-1523983303491-999cc21d2a9f?auto=format&fit=crop&w=900&q=80" alt="">
+        <h3>Family Glamp</h3>
+        <p>Просторный шатёр для всей семьи с детьми.</p>
+      </div>
+      <div class="room animate">
+        <img src="https://images.unsplash.com/photo-1600804340584-c7db2eacf0bf?auto=format&fit=crop&w=900&q=80" alt="">
+        <h3>Luxury Dome</h3>
+        <p>Прозрачный купол для романтиков под звёздным небом.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="parallax" style="background-image:url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1950&q=80');">
+    <h2 class="animate">Откройте для себя новые впечатления</h2>
+  </div>
+
+  <section>
+    <h2 class="animate">Отзывы гостей</h2>
+    <div class="reviews">
+      <div class="review animate">
+        «Это было волшебно! Звёзды, костёр и невероятный уют шатра. Вернёмся снова.»
+        <strong>— Анна и Максим</strong>
+      </div>
+      <div class="review animate">
+        «Дети в восторге, а мы — от сервиса. Чувствовали себя как в отеле, только в лесу!»
+        <strong>— Семья Ивановых</strong>
+      </div>
+      <div class="review animate">
+        «Лучшее место для романтического отдыха. Купол с видом на небо — просто сказка!»
+        <strong>— Екатерина</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2 class="animate">Как нас найти</h2>
+    <p style="text-align:center;">Мы находимся всего в 2 часах езды от города:</p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!..." allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+  <section id="booking">
+    <h2 class="animate">Забронируйте отдых</h2>
+    <form class="animate">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="email" placeholder="Email" required>
+      <input type="date" required>
+      <button type="submit">Отправить заявку</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Глэмпинг под звёздами. Все права защищены.</p>
+  </footer>
+
+  <script>
+    const observers = document.querySelectorAll('.animate');
+    const options = { threshold: 0.2 };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, options);
+    observers.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
